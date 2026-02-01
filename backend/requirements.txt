@@ -1,0 +1,9 @@
+flask
+pydantic
+requests
+python-dotenv
+pymongo
+geopy
+numpy
+pandas
+gunicorn

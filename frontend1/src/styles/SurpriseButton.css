@@ -1,0 +1,155 @@
+/* SurpriseButton.css - styles for the spinning wheel and panel */
+.sw-open-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(255,107,0,0.18);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* overlay & panel */
+.sw-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1050;
+}
+.sw-overlay.open {
+  pointer-events: auto;
+}
+.sw-panel {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 420px;
+  max-width: 92%;
+  background: linear-gradient(180deg, #fffaf4 0%, #fff0e6 100%);
+  box-shadow: 6px 10px 40px rgba(0,0,0,0.18);
+  transform: translateX(-110%);
+  transition: transform 420ms cubic-bezier(.2,.9,.3,1);
+  z-index: 1060;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-right: 6px solid rgba(255,107,0,0.14);
+}
+.sw-panel.open { transform: translateX(0); }
+
+/* header */
+.sw-header { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+.sw-title { font-size: 20px; font-weight: 800; color: #d44e18; }
+.sw-sub { font-size: 13px; color: #7a5a44; }
+
+/* close */
+.sw-close { background: transparent; border: none; font-size: 20px; cursor: pointer; color: #666; }
+
+/* main area */
+.sw-area { display:flex; gap:14px; align-items:center; }
+
+/* wheel */
+.sw-wheel-wrap { position: relative; }
+.sw-wheel {
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  overflow: hidden;
+  position: relative;
+  transition: transform 4.4s cubic-bezier(.12,.75,.28,1);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+  background: conic-gradient(
+    #ffd8c6 0deg, #ffd8c6 45deg,
+    #fff2e8 45deg, #fff2e8 90deg,
+    #ffd8c6 90deg, #ffd8c6 135deg,
+    #fff2e8 135deg, #fff2e8 180deg,
+    #ffd8c6 180deg, #ffd8c6 225deg,
+    #fff2e8 225deg, #fff2e8 270deg,
+    #ffd8c6 270deg, #ffd8c6 315deg,
+    #fff2e8 315deg, #fff2e8 360deg
+  );
+}
+.sw-center {
+  position: absolute;
+  inset: 0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  color:#bf5722;
+}
+.sw-wheel-labels { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; pointer-events:none; }
+.sw-sector {
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform-origin: 0 0;
+  width: 50%;
+  height: 50%;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+  padding-left: 8px;
+  font-weight:700;
+  color:#6b3a26;
+  text-shadow: 0 1px 0 rgba(255,255,255,0.7);
+  font-size: 12px;
+}
+
+/* pointer */
+.sw-pointer {
+  position: absolute;
+  right: -22px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* actions & info */
+.sw-actions { display:flex; flex-direction:column; gap:8px; min-width: 140px; }
+.sw-spin-btn {
+  background: linear-gradient(180deg, #ff7b21, #e65d00);
+  color: #fff;
+  border:none;
+  padding:12px 18px;
+  border-radius:999px;
+  cursor:pointer;
+  font-weight:800;
+  box-shadow: 0 8px 20px rgba(230,93,0,0.16);
+}
+.sw-spin-btn[disabled] { opacity:0.6; cursor: default; }
+
+.sw-info { background: rgba(255,255,255,0.6); padding:12px; border-radius:12px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.6); color:#5b3b2a; }
+.sw-info-top { font-size: 13px; font-weight: 800; color: #b84a1a; }
+.sw-info-bottom { margin-top: 8px; font-size: 13px; color: #3f2f27; }
+.sw-coupon { background: #fff2e8; padding: 2px 6px; border-radius: 6px; }
+
+/* nearby picks */
+.sw-nearby-title { font-size: 14px; color: #8a5b3a; font-weight: 800; margin-bottom: 8px; }
+.sw-picks-list { list-style: none; padding: 0; margin: 0; }
+.sw-pick { margin-bottom: 10px; }
+.sw-pick-meta { font-size: 13px; color: #666; }
+.sw-no-picks { color: #6b6b6b; }
+
+/* footer note */
+.sw-footer-note { margin-top: auto; font-size: 12px; color: #6b4e3b; }
+
+/* responsive */
+@media (max-width: 600px) {
+  .sw-panel { width: 92%; padding: 16px; }
+  .sw-wheel { width: 200px; height: 200px; }
+  .sw-actions { min-width: 100px; }
+}
